@@ -10,6 +10,13 @@ Behaviour change
   `plt.show()` after drawing, or `block=False` for the previous behaviour.
   `block=True` still waits for the window to close.
 
+New
+
+- `pgraph.osm`, previously `examples/osm.py`: `fetch_roads()` gets the roads a car can
+  use in a bounding box from OpenStreetMap, with a JSON file as a cache, and
+  `local_projection()` makes a function from latitude and longitude to metres.
+  Standard library and numpy only, no new dependency.
+
 Performance
 
 - `closest()` and `near()` no longer make a Python-level pass over the vertices

@@ -1,7 +1,7 @@
-"""Fetch a road network from OpenStreetMap, for the ``london.ipynb`` example.
+"""Fetch a road network from OpenStreetMap, to make a graph of roads.
 
 Everything that is about the OpenStreetMap service rather than about graphs
-lives here, so that the notebook can concentrate on pgraph:
+lives here, so that ``examples/london.ipynb`` can concentrate on pgraph:
 
 * one request to the Overpass API, with the ``User-Agent`` that the service
   insists upon and a few retries when it is busy,
@@ -34,7 +34,7 @@ import numpy as np
 from numpy.typing import ArrayLike, NDArray
 
 OVERPASS = "https://overpass-api.de/api/interpreter"
-USER_AGENT = "pgraph-python-example/1.0 (https://github.com/petercorke/pgraph-python)"
+USER_AGENT = "pgraph-python (https://github.com/petercorke/pgraph-python)"
 
 # the classes of road that a car can use
 DRIVABLE = (
