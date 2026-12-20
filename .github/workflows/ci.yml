@@ -25,8 +25,10 @@ jobs:
           pip install .[dev]
           sudo apt-get update
           sudo apt-get install -y graphviz
-          sudo dot -c  # register the layout plugins (neato etc.)
-          apt-cache search gvplugin; apt-cache search graphviz | head -20; dot -v 2>&1 | head -3; ls /usr/lib/x86_64-linux-gnu/graphviz
+          # newer Ubuntu splits neato out of the graphviz package
+          if apt-cache show libgvplugin-neato-layout8 >/dev/null 2>&1; then
+            sudo apt-get install -y libgvplugin-neato-layout8
+          fi
       - name: Test with pytest
         run: pytest
 
@@ -73,7 +75,10 @@ jobs:
           pip install -e .[dev]
           sudo apt-get update
           sudo apt-get install -y graphviz
-          sudo dot -c  # register the layout plugins (neato etc.)
+          # newer Ubuntu splits neato out of the graphviz package
+          if apt-cache show libgvplugin-neato-layout8 >/dev/null 2>&1; then
+            sudo apt-get install -y libgvplugin-neato-layout8
+          fi
       - name: Run coverage
         run: |
           pytest --cov=pgraph --cov-report=xml:coverage.xml
@@ -109,7 +114,10 @@ jobs:
           pip install .[docs]
           sudo apt-get update
           sudo apt-get install -y graphviz
-          sudo dot -c  # register the layout plugins (neato etc.)
+          # newer Ubuntu splits neato out of the graphviz package
+          if apt-cache show libgvplugin-neato-layout8 >/dev/null 2>&1; then
+            sudo apt-get install -y libgvplugin-neato-layout8
+          fi
       - name: Build docs
         run: |
           make -C docs html llms
