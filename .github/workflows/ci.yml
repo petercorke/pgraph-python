@@ -26,6 +26,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y graphviz
           sudo dot -c  # register the layout plugins (neato etc.)
+          apt-cache search gvplugin; apt-cache search graphviz | head -20; dot -v 2>&1 | head -3; ls /usr/lib/x86_64-linux-gnu/graphviz
       - name: Test with pytest
         run: pytest
 
