@@ -104,6 +104,8 @@ class SE2Metric:
 
         g = UGraph(dim=3, metric=SE2Metric(weight=0.5))
 
+    .. rubric:: Examples
+
     .. runblock:: pycon
 
         >>> from pgraph import SE2Metric
@@ -118,7 +120,7 @@ class SE2Metric:
     somewhere else, use a weight low enough, or zero, for the heuristic never to
     exceed the cost to go.
 
-    :seealso: :meth:`Graph.metric` :meth:`Graph.heuristic`
+    .. seealso:: :meth:`Graph.metric` :meth:`Graph.heuristic`
     """
 
     def __init__(self, weight: float = 1.0):
@@ -201,7 +203,7 @@ class Graph:
     class holds everything they share, and ``Graph(directed=flag)`` makes one
     or the other.  The constructor arguments are described below.
 
-    :seealso: :class:`UGraph` :class:`DGraph` :class:`Vertex` :class:`Edge`
+    .. seealso:: :class:`UGraph` :class:`DGraph` :class:`Vertex` :class:`Edge`
     """
 
     #: whether the edges of this kind of graph are directed, set by
@@ -294,7 +296,7 @@ class Graph:
         in :meth:`add_vertex`, and one given an ``edge_class`` only accepts
         edges of that class.
 
-        :seealso: :class:`UGraph` :class:`DGraph` :meth:`add_vertex`
+        .. seealso:: :class:`UGraph` :class:`DGraph` :meth:`add_vertex`
             :meth:`add_edge` :attr:`vertex_class` :attr:`edge_class`
         """
         if dim is not None and dim <= 0:
@@ -352,6 +354,8 @@ class Graph:
 
         Counts of 1,000 or more have thousands separators.
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import UGraph
@@ -363,7 +367,7 @@ class Graph:
             >>> g.add_edge(v2, v3)
             >>> str(g)
 
-        :seealso: :meth:`__repr__` :meth:`show`
+        .. seealso:: :meth:`__repr__` :meth:`show`
         """
         s = f"{self.__class__.__name__}: {self.n:,} {'vertex' if self.n==1 else 'vertices'}, {self.ne:,} edge{'s'[:self.ne^1]}, {self.nc:,} component{'s'[:self.nc^1]}"
         return s
@@ -380,6 +384,8 @@ class Graph:
         notebook cell, a debugger, a log or an error message.  Use
         :meth:`show` to list them.
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import UGraph
@@ -393,7 +399,7 @@ class Graph:
             Was one line per vertex, with its name, coordinate and component;
             that is now printed by :meth:`show`.
 
-        :seealso: :meth:`__str__` :meth:`show`
+        .. seealso:: :meth:`__str__` :meth:`show`
         """
         return str(self)
 
@@ -419,6 +425,8 @@ class Graph:
         By default parent vertices are linked their children. If ``reverse`` is
         True then children are linked to their parents.
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import UGraph
@@ -426,7 +434,7 @@ class Graph:
             >>> g = UGraph.Dict(d)
             >>> print(g)
 
-        :seealso: :meth:`Adjacency`
+        .. seealso:: :meth:`Adjacency`
         """
 
         g = cls(**kwargs)
@@ -497,6 +505,8 @@ class Graph:
             element is a single edge with that element as its cost, so
             parallel edges cannot be created this way.
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import UGraph
@@ -505,7 +515,7 @@ class Graph:
             >>> g = UGraph.Adjacency(A)
             >>> print(g)
 
-        :seealso: :meth:`Dict` :meth:`adjacency`
+        .. seealso:: :meth:`Dict` :meth:`adjacency`
         """
 
         if A.shape[0] != A.shape[1]:
@@ -553,13 +563,15 @@ class Graph:
         followed in either direction.  A directed edge is recorded as leaving
         its start vertex and entering its end vertex.
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import Graph
             >>> Graph().directed
             >>> Graph(directed=True).directed
 
-        :seealso: :class:`UGraph` :class:`DGraph`
+        .. seealso:: :class:`UGraph` :class:`DGraph`
         """
         return self._directed
 
@@ -639,6 +651,8 @@ class Graph:
         graph constructor, see :class:`Graph`, and is :class:`Vertex` if not
         given.
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import UGraph, Vertex
@@ -647,7 +661,7 @@ class Graph:
             >>> g = UGraph(vertex_class=MyVertex)
             >>> print(g.vertex_class.__name__)
 
-        :seealso: :meth:`add_vertex` :attr:`edge_class`
+        .. seealso:: :meth:`add_vertex` :attr:`edge_class`
         """
         return self._vertex_class
 
@@ -663,6 +677,8 @@ class Graph:
         graph constructor, see :class:`Graph`, and is :class:`Edge` if not
         given.
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import UGraph, Edge
@@ -671,7 +687,7 @@ class Graph:
             >>> g = UGraph(edge_class=MyEdge)
             >>> print(g.edge_class.__name__)
 
-        :seealso: :meth:`add_edge` :attr:`vertex_class`
+        .. seealso:: :meth:`add_edge` :attr:`vertex_class`
         """
         return self._edge_class
 
@@ -718,6 +734,8 @@ class Graph:
           a directed edge
         - no vertex list holds an edge that is not in the graph
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import UGraph
@@ -727,7 +745,7 @@ class Graph:
             >>> g.add_edge(v1, v2)
             >>> print(g.validate())
 
-        :seealso: :meth:`remove_edge` :meth:`remove_vertex`
+        .. seealso:: :meth:`remove_edge` :meth:`remove_vertex`
         """
         from collections import Counter
 
@@ -932,6 +950,8 @@ class Graph:
         attached to them.  The copy is a new graph of the same kind, with the same
         vertices and edges, but the vertices and edges are new objects.
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import UGraph
@@ -941,7 +961,7 @@ class Graph:
             >>> g2 is g
             >>> g2[0] is g[0]
 
-        :seealso: :meth:`vertex_copy` :meth:`export`
+        .. seealso:: :meth:`vertex_copy` :meth:`export`
         """
         return copy.deepcopy(self)
 
@@ -971,6 +991,8 @@ class Graph:
         the order of this graph, however ``vertices`` was ordered.  Names are
         kept, so the vertex ``g[name]`` has its counterpart ``h[name]``.
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import UGraph
@@ -996,7 +1018,7 @@ class Graph:
         length ``g.n``.  A vector of 0 and 1 of integer type is not accepted, since
         it could as well be a list of indices.
 
-        :seealso: :meth:`copy` :meth:`within` :meth:`component`
+        .. seealso:: :meth:`copy` :meth:`within` :meth:`component`
         """
         mask = None
         if isinstance(vertices, np.ndarray) and vertices.dtype == np.bool_:
@@ -1174,6 +1196,8 @@ class Graph:
 
         The vertex is placed into the graph's vertex dictionary with a key equal to its name.
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import UGraph, Vertex
@@ -1203,7 +1227,7 @@ class Graph:
             rather than duplicated per subclass -- see :doc:`policy` for why that
             matters.
 
-        :seealso: :meth:`vertex_copy`
+        .. seealso:: :meth:`vertex_copy`
         """
         if isinstance(coord, self._vertex_class):
             vertex = coord
@@ -1276,6 +1300,8 @@ class Graph:
         create a new vertex with the same name and coordinates for inclusion
         in a new graph.  A vertex is the same for undirected and directed graphs.
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import UGraph, DGraph
@@ -1284,7 +1310,7 @@ class Graph:
             >>> newv = DGraph.vertex_copy(v)
             >>> print(newv)
 
-        :seealso: :meth:`Vertex.copy`
+        .. seealso:: :meth:`Vertex.copy`
         """
         return Vertex(coord=vertex.coord, name=vertex.name)
 
@@ -1335,7 +1361,7 @@ class Graph:
         ``float("inf")`` explicitly -- ``None`` means "not set", not
         "infinite".
 
-        :seealso: :meth:`Edge`
+        .. seealso:: :meth:`Edge`
         """
         if edge.cost is None:
             raise ValueError(
@@ -1385,6 +1411,8 @@ class Graph:
           was constructed with its two vertices and adds it to the graph, just as
           ``g.add_vertex(v)`` takes an existing vertex.
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
             :linenos:
 
@@ -1419,7 +1447,7 @@ class Graph:
         .. note:: To supply an edge that does not yet have vertices use
             ``g.add_edge(v1, v2, edge=e)`` or ``e.connect(v1, v2)``.
 
-        :seealso: :meth:`add_vertex` :meth:`Edge.connect` :meth:`Vertex.connect`
+        .. seealso:: :meth:`add_vertex` :meth:`Edge.connect` :meth:`Vertex.connect`
         """
         if isinstance(v1, Edge):
             if v2 is not None:
@@ -1464,6 +1492,8 @@ class Graph:
 
         .. warning:: The connectivity of the network may be changed.
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import UGraph
@@ -1481,7 +1511,7 @@ class Graph:
             implementation would otherwise raise ``ValueError`` on the
             target side.
 
-        :seealso: :meth:`remove_vertex` :meth:`Edge.remove`
+        .. seealso:: :meth:`remove_vertex` :meth:`Edge.remove`
         """
         if edge not in self._edges:
             raise ValueError("edge does not belong to this graph")
@@ -1513,6 +1543,8 @@ class Graph:
 
         .. warning:: The connectivity of the network may be changed.
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import UGraph
@@ -1529,7 +1561,7 @@ class Graph:
             (see :attr:`Vertex.edges`), so incoming edges would
             otherwise be missed and left dangling.
 
-        :seealso: :meth:`remove_edge` :meth:`Vertex.remove`
+        .. seealso:: :meth:`remove_edge` :meth:`Vertex.remove`
         """
         if vertex._graph is not self:
             raise ValueError("vertex does not belong to this graph")
@@ -1560,7 +1592,7 @@ class Graph:
             very different blast radii (detach one edge, vs. cascade-remove
             everything touching a vertex) hidden behind one ambiguous name.
 
-        :seealso: :meth:`remove_edge` :meth:`remove_vertex`
+        .. seealso:: :meth:`remove_edge` :meth:`remove_vertex`
         """
         warnings.warn(
             "remove() is deprecated, use remove_edge() or remove_vertex() instead",
@@ -1582,6 +1614,8 @@ class Graph:
         and each edge by its endpoints, cost and data.  This is as long as the
         graph, unlike :meth:`__str__` and :meth:`__repr__`, which are one line.
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import UGraph
@@ -1595,7 +1629,7 @@ class Graph:
             Each vertex is shown with its coordinate and component number,
             which were what ``repr(g)`` listed before it became one line.
 
-        :seealso: :meth:`__str__` :meth:`plot`
+        .. seealso:: :meth:`__str__` :meth:`plot`
         """
         print("vertices:")
         for v in self._vertexlist:
@@ -1615,6 +1649,8 @@ class Graph:
         :return: Number of vertices
         :rtype: int
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import UGraph
@@ -1632,6 +1668,8 @@ class Graph:
 
         :return: Number of vertices
         :rtype: int
+
+        .. rubric:: Examples
 
         .. runblock:: pycon
 
@@ -1666,7 +1704,7 @@ class Graph:
         vertex, so numbering the roots in order of the vertices gives the
         numbering described above.
 
-        :seealso: :meth:`nc` :meth:`component`
+        .. seealso:: :meth:`nc` :meth:`component`
         """
         if not self._connectivitychange:
             return
@@ -1728,6 +1766,8 @@ class Graph:
             4-cycle, the algorithm of 0.6.5 never finished, which also stopped
             :meth:`component`, :meth:`samecomponent` and :meth:`plot`.
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import UGraph
@@ -1743,7 +1783,7 @@ class Graph:
             coloring algorithm is run which is potentially expensive for
             a large graph.
 
-        :seealso: :meth:`component` :meth:`samecomponent`
+        .. seealso:: :meth:`component` :meth:`samecomponent`
         """
         self._graphcolor()
         return self._ncomponents
@@ -1769,7 +1809,7 @@ class Graph:
         returned unchanged. Otherwise it must be one of the built-in names
         "L1", "L2", "SE2" (see :meth:`metric` for their definitions).
 
-        :seealso: :meth:`metric` :meth:`heuristic`
+        .. seealso:: :meth:`metric` :meth:`heuristic`
         """
 
         if callable(metric):
@@ -1820,6 +1860,8 @@ class Graph:
             ``g.metric = SE2Metric(weight=0.5)``.
 
         The metric is used by :meth:`closest` and :meth:`distance`
+
+        .. rubric:: Examples
 
         .. runblock:: pycon
 
@@ -1879,6 +1921,8 @@ class Graph:
             ``g.metric = SE2Metric(weight=0.5)``.
 
         The heuristic distance is only used by the A* planner :meth:`path_Astar`.
+
+        .. rubric:: Examples
 
         .. runblock:: pycon
 
@@ -1940,6 +1984,8 @@ class Graph:
         :return: iterator over vertices, in order of addition
         :rtype: iterator of Vertex subclass
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
         
@@ -1951,7 +1997,7 @@ class Graph:
             >>> for v in g:
             ...     print(v)
 
-        :seealso: :meth:`__getitem__`
+        .. seealso:: :meth:`__getitem__`
         """
         return iter(self._vertexlist)
 
@@ -2003,6 +2049,8 @@ class Graph:
         :meth:`within` and :meth:`near` do, or it can be given to a spatial
         index of your own.
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import UGraph
@@ -2011,7 +2059,7 @@ class Graph:
             ...     g.add_vertex(coord=[i, 10 * i])
             >>> g.coordinates()
 
-        :seealso: :meth:`within` :meth:`near` :meth:`closest` :meth:`adjacency`
+        .. seealso:: :meth:`within` :meth:`near` :meth:`closest` :meth:`adjacency`
         """
         n = len(self._vertexlist)
         dim = self._dim
@@ -2066,7 +2114,7 @@ class Graph:
             called, but `spatialmath-python`, which pgraph does depend on,
             installs it.
 
-        :seealso: :meth:`closest` :meth:`near` :meth:`coordinates`
+        .. seealso:: :meth:`closest` :meth:`near` :meth:`coordinates`
         """
         metric = self._metric
         weight: float | None = None
@@ -2227,6 +2275,8 @@ class Graph:
             ``vertex.coord[0] = x``, is not seen.  Assigning
             ``vertex.coord = x`` (or ``+=``) is.
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import UGraph
@@ -2236,7 +2286,7 @@ class Graph:
             >>> vertex, d = g.closest([1, 1])
             >>> print(vertex, d)
 
-        :seealso: :meth:`metric` :meth:`near` :meth:`build_kdtree`
+        .. seealso:: :meth:`metric` :meth:`near` :meth:`build_kdtree`
         """
         index = self._index()
         if index is not None:
@@ -2289,6 +2339,8 @@ class Graph:
         Together with :meth:`subgraph` it selects the part of an embedded
         graph in a region
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import UGraph
@@ -2298,7 +2350,7 @@ class Graph:
             >>> g.within([[1, 1], [3, 3]])
             >>> g.subgraph(g.within([[1, 1], [3, 3]]))
 
-        :seealso: :meth:`near` :meth:`closest` :meth:`subgraph` :meth:`coordinates`
+        .. seealso:: :meth:`near` :meth:`closest` :meth:`subgraph` :meth:`coordinates`
         """
         box = np.asarray(box, dtype=float)
         if box.ndim != 2 or box.shape[0] != 2:
@@ -2340,6 +2392,8 @@ class Graph:
         by the spatial index if :meth:`build_kdtree` was called; a metric of
         your own is applied to each vertex in turn.
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import UGraph
@@ -2348,7 +2402,7 @@ class Graph:
             ...     g.add_vertex(coord=[i, 0], name=f"v{i}")
             >>> [(v.name, d) for v, d in g.near([2.2, 0], 1.5)]
 
-        :seealso: :meth:`closest` :meth:`within` :meth:`metric` :meth:`build_kdtree`
+        .. seealso:: :meth:`closest` :meth:`within` :meth:`metric` :meth:`build_kdtree`
         """
         if radius < 0:
             raise ValueError(f"radius must not be negative, got {radius!r}")
@@ -2413,6 +2467,8 @@ class Graph:
             graph's own ``set``, with no defined order, although the
             documentation said ``list``.
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import UGraph
@@ -2422,7 +2478,7 @@ class Graph:
             >>> g.add_edge(v1, v2)
             >>> print(g.edges())
 
-        :seealso: :meth:`Vertex.edges` :attr:`ne`
+        .. seealso:: :meth:`Vertex.edges` :attr:`ne`
         """
         return list(self._edges)
 
@@ -2605,6 +2661,8 @@ class Graph:
             :exc:`DeprecationWarning`.  ``text=False`` is ``labels=False`` and
             a ``text`` dict is ``text_opt``.
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import UGraph
@@ -2642,7 +2700,7 @@ class Graph:
             ...     g.add_edge(a, b);
             >>> g.plot()
 
-        :seealso: :meth:`highlight_path` :meth:`highlight_edge` :meth:`show`
+        .. seealso:: :meth:`highlight_path` :meth:`highlight_edge` :meth:`show`
         """
         import matplotlib.pyplot as plt
         from matplotlib.patches import FancyArrowPatch
@@ -2794,6 +2852,8 @@ class Graph:
         The vertices and edges along the path are overwritten with a different
         size/width and color.
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import UGraph
@@ -2822,7 +2882,7 @@ class Graph:
             >>> path, length, _ = g.path_Astar(g[2], g[4])
             >>> g.highlight_path(path)
 
-        :seealso: :meth:`highlight_vertex` :meth:`highlight_edge`
+        .. seealso:: :meth:`highlight_vertex` :meth:`highlight_edge`
         """
         import matplotlib.pyplot as plt
         for i in range(len(path)):
@@ -2852,6 +2912,8 @@ class Graph:
             example because it has been removed from the graph
         :rtype: None
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import UGraph
@@ -2881,7 +2943,7 @@ class Graph:
             >>> g.plot()
             >>> g.highlight_edge(edges[2])
 
-        :seealso: :meth:`plot` :meth:`highlight_vertex` :meth:`highlight_path`
+        .. seealso:: :meth:`plot` :meth:`highlight_vertex` :meth:`highlight_path`
         """
         import matplotlib.pyplot as plt
         if edge.v1 is None or edge.v2 is None:
@@ -2926,6 +2988,8 @@ class Graph:
         :param alpha: Transparency of the highlight, defaults to 0.5
         :type alpha: float, optional
         :rtype: None
+
+        .. rubric:: Examples
 
         .. runblock:: pycon
 
@@ -3025,6 +3089,8 @@ class Graph:
         The text formats need nothing beyond the standard library.  The image
         formats run the GraphViz ``dot`` or ``neato`` executable.
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import UGraph
@@ -3049,7 +3115,7 @@ class Graph:
         repeated lines (DOT, Mermaid) or distinct ``id`` elements (GraphML,
         ELK).  A self-loop is written once, as an edge from a vertex to itself.
 
-        :seealso: :meth:`dotfile` :meth:`showgraph` :mod:`pgraph.exporters`
+        .. seealso:: :meth:`dotfile` :meth:`showgraph` :mod:`pgraph.exporters`
         """
         from . import exporters
 
@@ -3120,6 +3186,8 @@ class Graph:
             similar, but ``dot`` is better suited for directed graphs while ``neato`` is better
             suited for undirected graphs.
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import UGraph
@@ -3135,7 +3203,7 @@ class Graph:
         .. note:: If ``filename`` is a file object then the file will *not*
             be closed after the GraphViz model is written. Safe for use with ``sys.stdout`` or ``sys.stderr``.
 
-        :seealso: :meth:`export` :meth:`showgraph`
+        .. seealso:: :meth:`export` :meth:`showgraph`
         """
         from . import exporters
 
@@ -3166,7 +3234,7 @@ class Graph:
 
         .. note:: Vertices do not have to have coordinates for this to work, but if they do the coordinates are used to position the vertices in the output.  If no coordinates are given, GraphViz will choose a layout.
 
-        :seealso: :meth:`export` :meth:`dotfile`
+        .. seealso:: :meth:`export` :meth:`dotfile`
         """
         pdf = tempfile.NamedTemporaryFile(suffix=".pdf", delete=False)
         pdf.close()
@@ -3196,6 +3264,8 @@ class Graph:
         vertices' outgoing edges via :meth:`Vertex.adjacent` the same
         way :meth:`path_BFS` and friends do.
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import UGraph
@@ -3221,7 +3291,7 @@ class Graph:
             question Kahn's algorithm answers exactly with integers in
             O(V+E). Not used here for that reason.
             
-        :seealso: :meth:`adjacency`
+        .. seealso:: :meth:`adjacency`
         """
         if not self.directed:
             return self.ne > self.n - self.nc
@@ -3262,6 +3332,8 @@ class Graph:
             mean of the degree, which is twice the old value.  Use
             ``g.ne / g.n`` for the previous number.
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import UGraph
@@ -3273,7 +3345,7 @@ class Graph:
             >>> g.add_edge(v2, v3);
             >>> print(g.average_degree())
 
-        :seealso: :meth:`degree` :meth:`connectivity` :attr:`Vertex.degree`
+        .. seealso:: :meth:`degree` :meth:`connectivity` :attr:`Vertex.degree`
         """
         return 2 * self.ne / self.n
 
@@ -3290,6 +3362,8 @@ class Graph:
 
         ``g.laplacian()`` is the Laplacian matrix (NxN) of the graph where N
         is the number of vertices.
+
+        .. rubric:: Examples
 
         .. runblock:: pycon
 
@@ -3331,7 +3405,7 @@ class Graph:
             :meth:`degree`, but for a directed graph :meth:`degree` is in plus
             out, so the Laplacian does *not* use it.
 
-        :seealso: :meth:`adjacency` :meth:`incidence` :meth:`degree`
+        .. seealso:: :meth:`adjacency` :meth:`incidence` :meth:`degree`
         """
         return np.diag([v.out_degree for v in self]) - self.adjacency()
 
@@ -3344,7 +3418,7 @@ class Graph:
             method that constructs a graph, like :meth:`Adjacency` and
             :meth:`Dict`; this is an instance method that returns a matrix.
 
-        :seealso: :meth:`laplacian`
+        .. seealso:: :meth:`laplacian`
         """
         warnings.warn(
             "Laplacian() is deprecated, use laplacian() instead",
@@ -3380,6 +3454,8 @@ class Graph:
 
             min(g.connectivity())
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import UGraph
@@ -3396,7 +3472,7 @@ class Graph:
         .. note:: This is the diagonal of :meth:`degree`.  Parallel edges are
             counted individually.
 
-        :seealso: :meth:`degree` :meth:`average_degree` :attr:`Vertex.degree`
+        .. seealso:: :meth:`degree` :meth:`average_degree` :attr:`Vertex.degree`
         """
 
         c = []
@@ -3424,6 +3500,8 @@ class Graph:
             old matrix is ``np.diag([v.out_degree for v in g])``, which is what
             :meth:`laplacian` uses.
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import UGraph
@@ -3442,7 +3520,7 @@ class Graph:
         add ``k`` to the degree of each end.  A self-loop adds 2, for both
         kinds of graph, since it has two ends.
 
-        :seealso: :meth:`adjacency` :meth:`incidence` :meth:`laplacian`
+        .. seealso:: :meth:`adjacency` :meth:`incidence` :meth:`laplacian`
             :meth:`connectivity` :meth:`average_degree` :attr:`Vertex.degree`
         """
 
@@ -3457,6 +3535,8 @@ class Graph:
 
         The elements of the adjacency matrix ``[i,j]`` are 1 if vertex ``i`` is
         connected to vertex ``j``, else 0.
+
+        .. rubric:: Examples
 
         .. runblock:: pycon
 
@@ -3490,7 +3570,7 @@ class Graph:
         (consistent with :meth:`degree`) and 1 for a ``DGraph``. In every case
         each row of ``A`` sums to the degree of that vertex.
 
-        :seealso: :meth:`laplacian` :meth:`incidence` :meth:`degree`
+        .. seealso:: :meth:`laplacian` :meth:`incidence` :meth:`degree`
         """
         # create a dict mapping vertex to an id
         vdict = {}
@@ -3512,6 +3592,8 @@ class Graph:
 
         The elements of the incidence matrix ``I[i,j]`` are 1 if vertex ``i`` is
         connected to edge ``j``, else 0.
+
+        .. rubric:: Examples
 
         .. runblock:: pycon
 
@@ -3544,7 +3626,7 @@ class Graph:
         so row sums still equal :meth:`degree`); for a ``DGraph`` it holds a
         single 1.
 
-        :seealso: :meth:`laplacian` :meth:`adjacency` :meth:`degree`
+        .. seealso:: :meth:`laplacian` :meth:`adjacency` :meth:`degree`
         """
         edges = self.edges()
         I = np.zeros((self.n, len(edges)))
@@ -3573,6 +3655,8 @@ class Graph:
         from vertex ``i`` to vertex ``j``. It is zero if the vertices are not
         connected.
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import UGraph
@@ -3591,7 +3675,7 @@ class Graph:
         of them. A self-loop gives a non-zero diagonal element equal to its
         cost.
 
-        :seealso: :meth:`Vertex.distance`
+        .. seealso:: :meth:`Vertex.distance`
         """
         # create a dict mapping vertex to an id
         vdict = {}
@@ -3618,6 +3702,8 @@ class Graph:
 
         ``graph.component(c)`` is a list of all vertices in graph component ``c``.
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import UGraph
@@ -3629,7 +3715,7 @@ class Graph:
             >>> print(g)
             >>> print(g.component(0))
 
-        :seealso: :attr:`nc` :meth:`samecomponent`
+        .. seealso:: :attr:`nc` :meth:`samecomponent`
         """
         self._graphcolor()  # ensure labels are up to date
         return [v for v in self if v.label == c]
@@ -3651,6 +3737,8 @@ class Graph:
         path from one to the other: ``a -> c <- b`` is one component, but there
         is no path from ``a`` to ``b``.
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import UGraph
@@ -3662,7 +3750,7 @@ class Graph:
             >>> print(g.samecomponent(v1, v2))
             >>> print(g.samecomponent(v1, v3))
 
-        :seealso: :meth:`component` :attr:`nc`
+        .. seealso:: :meth:`component` :attr:`nc`
         """
         self._graphcolor()  # ensure labels are up to date
 
@@ -3698,6 +3786,8 @@ class Graph:
         vertex ``G`` if possible, otherwise returns None -- so check the
         result before unpacking it.
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import UGraph
@@ -3714,7 +3804,7 @@ class Graph:
         .. note:: Self-loops are ignored. If there are parallel edges the
             cheapest is used for the path length.
 
-        :seealso: :meth:`path_UCS` :meth:`path_Astar`
+        .. seealso:: :meth:`path_UCS` :meth:`path_Astar`
         """
         S = self._resolve_vertex(S, "start")
         G = self._resolve_vertex(G, "goal")
@@ -3815,6 +3905,8 @@ class Graph:
         The heuristic is the distance metric of the graph, which defaults to
         Euclidean distance.
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import UGraph
@@ -3831,7 +3923,7 @@ class Graph:
         .. note:: Self-loops are ignored. If there are parallel edges the
             cheapest is used for the path length.
 
-        :seealso: :meth:`path_BFS` :meth:`path_Astar`
+        .. seealso:: :meth:`path_BFS` :meth:`path_Astar`
         """
         S = self._resolve_vertex(S, "start")
         G = self._resolve_vertex(G, "goal")
@@ -3952,6 +4044,8 @@ class Graph:
         The heuristic is the distance metric of the graph, which defaults to
         Euclidean distance.
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import UGraph
@@ -3968,7 +4062,7 @@ class Graph:
         .. note:: Self-loops are ignored. If there are parallel edges the
             cheapest is used for the path length.
 
-        :seealso: :meth:`heuristic` :meth:`path_BFS` :meth:`path_UCS`
+        .. seealso:: :meth:`heuristic` :meth:`path_BFS` :meth:`path_UCS`
         """
         S = self._resolve_vertex(S, "start")
         G = self._resolve_vertex(G, "goal")
@@ -4076,7 +4170,7 @@ class UGraph(Graph):
 
     .. inheritance-diagram:: UGraph
 
-    :seealso: :class:`Graph` :class:`DGraph`
+    .. seealso:: :class:`Graph` :class:`DGraph`
     """
 
     _directed = False
@@ -4132,7 +4226,7 @@ class DGraph(Graph):
 
     .. inheritance-diagram:: DGraph
 
-    :seealso: :class:`Graph` :class:`UGraph`
+    .. seealso:: :class:`Graph` :class:`UGraph`
     """
 
     _directed = True
@@ -4206,7 +4300,7 @@ class Edge:
 
     ``graph.add_edge(v1, v2)`` calls ``v1.connect(v2)``
 
-    :seealso: :class:`Vertex`
+    .. seealso:: :class:`Vertex`
     """
 
     def __init__(
@@ -4244,7 +4338,7 @@ class Edge:
             is left as None rather than raising, since this constructor is
             also used standalone, independent of any graph.
 
-        :seealso: :meth:`Edge.connect` :meth:`Vertex.connect`
+        .. seealso:: :meth:`Edge.connect` :meth:`Vertex.connect`
         """
         self._v1 = v1
         self._v2 = v2
@@ -4282,7 +4376,7 @@ class Edge:
             be removed.  Give the vertices to the constructor, ``Edge(v1,
             v2)``, or to :meth:`connect` or :meth:`Vertex.connect`.
 
-        :seealso: :attr:`v2` :meth:`connect`
+        .. seealso:: :attr:`v2` :meth:`connect`
         """
         return self._v1
 
@@ -4300,7 +4394,7 @@ class Edge:
 
         Read-only, see :attr:`v1`.
 
-        :seealso: :attr:`v1` :meth:`connect`
+        .. seealso:: :attr:`v1` :meth:`connect`
         """
         return self._v2
 
@@ -4333,7 +4427,7 @@ class Edge:
         for None at each use.  Unlike an ``assert`` this check is not removed
         by ``python -O``.
 
-        :seealso: :attr:`v1` :attr:`v2`
+        .. seealso:: :attr:`v1` :attr:`v2`
         """
         v1, v2 = self._v1, self._v2
         if v1 is None or v2 is None:
@@ -4359,6 +4453,8 @@ class Edge:
         :return: same as :meth:`__str__`
         :rtype: str
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import Vertex, Edge
@@ -4367,7 +4463,7 @@ class Edge:
             >>> e = Edge(v1, v2, cost=5.0, data="A to B")
             >>> repr(e)
 
-        :seealso: :meth:`__str__`
+        .. seealso:: :meth:`__str__`
         """
         return str(self)
 
@@ -4380,6 +4476,8 @@ class Edge:
 
         The endpoints are separated by ``→`` if the edge is in a directed graph
         and by ``↔`` otherwise.
+
+        .. rubric:: Examples
 
         .. runblock:: pycon
 
@@ -4394,7 +4492,7 @@ class Edge:
             under a legacy Windows code page (cp1252) can raise
             ``UnicodeEncodeError``; set ``PYTHONUTF8=1`` to avoid it.
 
-        :seealso: :meth:`__repr__`
+        .. seealso:: :meth:`__repr__`
         """
         graph = self.v1._graph if self.v1 is not None else None
         arrow = "→" if graph is not None and graph.directed else "↔"
@@ -4425,6 +4523,8 @@ class Edge:
             connecting an edge that is already in a graph leaves it
             referenced from its old vertices as well.
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import Vertex, Edge, UGraph
@@ -4437,7 +4537,7 @@ class Edge:
 
         .. note:: The vertices must already be added to the graph.
 
-        :seealso: :meth:`Vertex.connect`
+        .. seealso:: :meth:`Vertex.connect`
         """
 
         if v1._graph is None:
@@ -4466,6 +4566,8 @@ class Edge:
 
         ``e.next(v1)`` is the vertex at the other end of edge ``e``, ie. the
         vertex that is not ``v1``.
+
+        .. rubric:: Examples
 
         .. runblock:: pycon
 
@@ -4511,6 +4613,8 @@ class Edge:
         :return: start and end vertex
         :rtype: list of Vertex subclass
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import Vertex, Edge
@@ -4520,7 +4624,7 @@ class Edge:
             >>> print(e)
             >>> print(e.endpoints)
 
-        :seealso: :meth:`vertices`
+        .. seealso:: :meth:`vertices`
         """
         return list(self._ends())
 
@@ -4543,6 +4647,8 @@ class Edge:
 
         :rtype: None
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import UGraph
@@ -4553,7 +4659,7 @@ class Edge:
             >>> e.remove()
             >>> print(g)
 
-        :seealso: :meth:`Graph.remove_edge` :meth:`Vertex.remove`
+        .. seealso:: :meth:`Graph.remove_edge` :meth:`Vertex.remove`
         """
         if self.v1 is None or self.v1._graph is None:
             raise ValueError("edge is not connected to a graph")
@@ -4588,7 +4694,7 @@ class Vertex:
     and its edges are available from :meth:`edges`, :meth:`out_edges` and
     :meth:`in_edges`.
 
-    :seealso: :class:`Graph` :class:`Edge`
+    .. seealso:: :class:`Graph` :class:`Edge`
     """
 
     coord: NDArray | None
@@ -4611,13 +4717,15 @@ class Vertex:
         Creates a vertex but does not add it to a graph -- use
         :meth:`Graph.add_vertex` for that.
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import Vertex
             >>> v1 = Vertex(coord=[0,0], name='v1')
             >>> print(v1)
 
-        :seealso: :meth:`Graph.add_vertex`
+        .. seealso:: :meth:`Graph.add_vertex`
         """
         # A vertex that is being made is in no graph, so there is no spatial
         # index (Graph.build_kdtree) for the assignment of its coordinate to
@@ -4666,6 +4774,8 @@ class Vertex:
         :return: the vertex name in square brackets
         :rtype: str
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import Vertex
@@ -4680,6 +4790,8 @@ class Vertex:
 
         :return: class name, vertex name and coordinate
         :rtype: str
+
+        .. rubric:: Examples
 
         .. runblock:: pycon
 
@@ -4707,6 +4819,8 @@ class Vertex:
         vertex of the appropriate subclass for that graph type, otherwise a
         vertex of the same class as ``self`` is created directly.
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import Vertex, DGraph
@@ -4714,7 +4828,7 @@ class Vertex:
             >>> v2 = v.copy(cls=DGraph)
             >>> print(v2)
 
-        :seealso: :meth:`Graph.vertex_copy`
+        .. seealso:: :meth:`Graph.vertex_copy`
         """
         if cls is not None:
             return cls.vertex_copy(self)
@@ -4744,6 +4858,8 @@ class Vertex:
             - ``neighbours`` and ``neighbors`` are aliases, the same method
               under the British and American spellings, and are not deprecated.
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import UGraph
@@ -4755,7 +4871,7 @@ class Vertex:
             >>> g.add_edge(v1, v3)
             >>> print(v1.adjacent())
 
-        :seealso: :meth:`isadjacent` :meth:`successors` :meth:`predecessors`
+        .. seealso:: :meth:`isadjacent` :meth:`successors` :meth:`predecessors`
             :meth:`incidences` :meth:`out_edges` :meth:`edges`
             :meth:`Graph.adjacency`
         """
@@ -4780,6 +4896,8 @@ class Vertex:
 
         ``isneighbour`` and ``isneighbor`` are aliases.
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import UGraph
@@ -4791,7 +4909,7 @@ class Vertex:
             >>> print(v1.isadjacent(v2))
             >>> print(v1.isadjacent(v3))
 
-        :seealso: :meth:`adjacent`
+        .. seealso:: :meth:`adjacent`
         """
         return vertex in [e.next(self) for e in self._edgelist]
 
@@ -4830,6 +4948,8 @@ class Vertex:
               give repeated vertices with different edges, and an undirected
               self-loop gives the pair twice, once for each end.
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import UGraph
@@ -4842,7 +4962,7 @@ class Vertex:
             >>> for vertex, edge in v1.incidences():
             ...     print(vertex.name, edge.cost)
 
-        :seealso: :meth:`adjacent` :meth:`isadjacent` :meth:`successors`
+        .. seealso:: :meth:`adjacent` :meth:`isadjacent` :meth:`successors`
             :meth:`out_edges` :meth:`in_edges` :meth:`predecessors`
             :meth:`edgeto` :meth:`edges_to`
             :meth:`edges` :meth:`edgeto` :attr:`degree`
@@ -4895,6 +5015,8 @@ class Vertex:
             - Both vertices must already have been added to the same graph,
               e.g. via :meth:`Graph.add_vertex`.
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import UGraph
@@ -4904,7 +5026,7 @@ class Vertex:
             >>> e = v1.connect(v2, cost=1.414)
             >>> print(e)
 
-        :seealso: :meth:`Edge` :meth:`Edge.connect`
+        .. seealso:: :meth:`Edge` :meth:`Edge.connect`
         """
 
         if self._graph is None or dest._graph is None:
@@ -4974,6 +5096,8 @@ class Vertex:
             - If there are parallel edges to ``dest`` the cheapest is returned
               (the first, if none of them has a cost)
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import UGraph
@@ -4983,7 +5107,7 @@ class Vertex:
             >>> g.add_edge(v1, v2, cost=1.414)
             >>> print(v1.edgeto(v2))
 
-        :seealso: :meth:`edges_to` :meth:`incidences` :meth:`adjacent`
+        .. seealso:: :meth:`edges_to` :meth:`incidences` :meth:`adjacent`
         """
         edges = self.edges_to(dest)
         if not edges:
@@ -5020,6 +5144,8 @@ class Vertex:
               list is empty
             - The list is a new one, so changing it does not change the graph
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import UGraph
@@ -5031,7 +5157,7 @@ class Vertex:
             >>> print(v1.edges_to(v2))
             >>> print(v1.edgeto(v2))
 
-        :seealso: :meth:`edgeto` :meth:`edges` :meth:`out_edges`
+        .. seealso:: :meth:`edgeto` :meth:`edges` :meth:`out_edges`
             :meth:`incidences` :meth:`adjacent`
         """
         found: list[Edge] = []
@@ -5058,6 +5184,8 @@ class Vertex:
         removed from the graph while iterating over it.  Use
         :meth:`Graph.remove_edge` to remove one.
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import UGraph
@@ -5067,7 +5195,7 @@ class Vertex:
             >>> g.add_edge(v1, v2)
             >>> print(v1.edges())
 
-        :seealso: :meth:`out_edges` :meth:`in_edges` :meth:`adjacent`
+        .. seealso:: :meth:`out_edges` :meth:`in_edges` :meth:`adjacent`
             :meth:`incidences` :meth:`edges_to` :attr:`degree`
             :meth:`Graph.edges`
         """
@@ -5086,6 +5214,8 @@ class Vertex:
         :meth:`Graph.heuristic`. The vertex must belong to a graph,
         since the heuristic is a property of the graph, not the vertex.
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import UGraph
@@ -5094,7 +5224,7 @@ class Vertex:
             >>> v2 = g.add_vertex(coord=[4, 3], name='v2')
             >>> print(v1.heuristic_distance(v2))
 
-        :seealso: :meth:`distance` :meth:`Graph.heuristic`
+        .. seealso:: :meth:`distance` :meth:`Graph.heuristic`
         """
         if self._graph is None:
             raise ValueError("vertex is not connected to a graph")
@@ -5115,6 +5245,8 @@ class Vertex:
         must belong to a graph, since the metric is a property of the
         graph, not the vertex.
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import UGraph
@@ -5123,7 +5255,7 @@ class Vertex:
             >>> v2 = g.add_vertex(coord=[3,4], name='v2')
             >>> print(v1.distance(v2))
 
-        :seealso: :attr:`Graph.metric`
+        .. seealso:: :attr:`Graph.metric`
         """
         if self._graph is None:
             raise ValueError("vertex is not connected to a graph")
@@ -5152,6 +5284,8 @@ class Vertex:
             vertex.  It is now the graph-theory degree, in plus out.  Use
             :attr:`out_degree` for the previous value.
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import DGraph
@@ -5169,7 +5303,7 @@ class Vertex:
         Every edge is counted, so ``k`` parallel edges to the same vertex add
         ``k``.  A self-loop adds 2, for both kinds of graph: it has two ends.
 
-        :seealso: :attr:`in_degree` :attr:`out_degree` :meth:`edges`
+        .. seealso:: :attr:`in_degree` :attr:`out_degree` :meth:`edges`
             :meth:`Graph.degree` :meth:`Graph.connectivity`
         """
         return len(self._edgelist) + len(self._inlist)
@@ -5185,7 +5319,7 @@ class Vertex:
         For an undirected graph every incident edge both leaves and enters, so
         this equals :attr:`degree`.
 
-        :seealso: :attr:`in_degree` :attr:`degree` :meth:`out_edges`
+        .. seealso:: :attr:`in_degree` :attr:`degree` :meth:`out_edges`
         """
         return len(self._edgelist)
 
@@ -5200,7 +5334,7 @@ class Vertex:
         For an undirected graph every incident edge both leaves and enters, so
         this equals :attr:`degree`.
 
-        :seealso: :attr:`out_degree` :attr:`degree` :meth:`in_edges`
+        .. seealso:: :attr:`out_degree` :attr:`degree` :meth:`in_edges`
         """
         return len(self._incoming())
 
@@ -5220,7 +5354,7 @@ class Vertex:
         This is a new list, and is the same as :meth:`edges`: for an undirected
         graph every incident edge is outgoing.
 
-        :seealso: :meth:`in_edges` :meth:`edges` :meth:`adjacent` :meth:`successors`
+        .. seealso:: :meth:`in_edges` :meth:`edges` :meth:`adjacent` :meth:`successors`
             :meth:`incidences` :meth:`edges_to` :attr:`out_degree`
         """
         return list(self._edgelist)
@@ -5235,7 +5369,7 @@ class Vertex:
         This is a new list.  For an undirected graph every incident edge is
         incoming, so it equals :meth:`edges`.
 
-        :seealso: :meth:`out_edges` :meth:`edges` :meth:`predecessors` :attr:`in_degree`
+        .. seealso:: :meth:`out_edges` :meth:`edges` :meth:`predecessors` :attr:`in_degree`
         """
         return list(self._incoming())
 
@@ -5248,7 +5382,7 @@ class Vertex:
 
         This is :meth:`adjacent`, under its directed-graph name.
 
-        :seealso: :meth:`predecessors` :meth:`adjacent` :meth:`incidences`
+        .. seealso:: :meth:`predecessors` :meth:`adjacent` :meth:`incidences`
             :meth:`out_edges`
         """
         return self.adjacent()
@@ -5263,6 +5397,8 @@ class Vertex:
         There is one entry per edge, so a vertex joined by ``k`` parallel edges
         appears ``k`` times.  For an undirected graph this is :meth:`adjacent`.
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import DGraph
@@ -5274,7 +5410,7 @@ class Vertex:
             >>> g.add_edge(v2, v3)
             >>> print(v3.predecessors())
 
-        :seealso: :meth:`successors` :meth:`adjacent` :meth:`in_edges`
+        .. seealso:: :meth:`successors` :meth:`adjacent` :meth:`in_edges`
             :attr:`in_degree`
         """
         return [e.next(self) for e in self._incoming()]
@@ -5299,7 +5435,7 @@ class Vertex:
         the name from here, which tells the type checker so.  Unlike an
         ``assert`` this check is not removed by ``python -O``.
 
-        :seealso: :attr:`name`
+        .. seealso:: :attr:`name`
         """
         if self._name is None:
             raise ValueError("the vertex has no name")
@@ -5327,7 +5463,7 @@ class Vertex:
             Renaming a vertex in a graph used to leave the graph's name table
             stale, so lookups by the new name failed.
 
-        :seealso: :meth:`Graph.add_vertex`
+        .. seealso:: :meth:`Graph.add_vertex`
         """
         return self._name
 
@@ -5371,7 +5507,7 @@ class Vertex:
             graph's structure and meaningless to assign.  Reading it finds the
             components; in 0.6.5 it was ``None`` until something else had.
 
-        :seealso: :attr:`Graph.nc` :meth:`Graph.component`
+        .. seealso:: :attr:`Graph.nc` :meth:`Graph.component`
         """
         if self._graph is not None:
             self._graph._graphcolor()
@@ -5385,6 +5521,8 @@ class Vertex:
         :raises ValueError: the vertex has no coordinate
         :return: The x-coordinate
         :rtype: float
+
+        .. rubric:: Examples
 
         .. runblock:: pycon
 
@@ -5405,6 +5543,8 @@ class Vertex:
         :return: The y-coordinate
         :rtype: float
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import Vertex
@@ -5423,6 +5563,8 @@ class Vertex:
         :raises ValueError: the vertex has no coordinate
         :return: The z-coordinate
         :rtype: float
+
+        .. rubric:: Examples
 
         .. runblock:: pycon
 
@@ -5445,6 +5587,8 @@ class Vertex:
         belong to a graph, since ``closest()`` searches that graph's other
         vertices.
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import UGraph
@@ -5455,7 +5599,7 @@ class Vertex:
             >>> v4 = g.add_vertex(coord=[4,3], name='v4')
             >>> print(v1.closest())
 
-        :seealso: :meth:`Graph.closest`
+        .. seealso:: :meth:`Graph.closest`
         """
         if self._graph is None:
             raise ValueError("vertex is not connected to a graph")
@@ -5478,6 +5622,8 @@ class Vertex:
 
         :rtype: None
 
+        .. rubric:: Examples
+
         .. runblock:: pycon
 
             >>> from pgraph import UGraph
@@ -5488,7 +5634,7 @@ class Vertex:
             >>> v2.remove()
             >>> print(g)
 
-        :seealso: :meth:`Graph.remove_vertex` :meth:`Edge.remove`
+        .. seealso:: :meth:`Graph.remove_vertex` :meth:`Edge.remove`
         """
         if self._graph is None:
             raise ValueError("vertex is not connected to a graph")
