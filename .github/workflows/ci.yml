@@ -59,7 +59,7 @@ jobs:
 
   codecov:
     needs: unittest
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
       - name: Set up Python 3.11
@@ -85,7 +85,7 @@ jobs:
   docs:
     if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
     needs: unittest
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     # The site is served from a GitHub Pages deployment, not from the gh-pages
     # branch, so the artifact is deployed with the Pages actions.
     permissions:
