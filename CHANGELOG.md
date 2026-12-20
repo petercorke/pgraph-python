@@ -1,5 +1,12 @@
 Unreleased
 
+Added
+
+- `Graph.isparallel()` detects two or more distinct edges with the same
+  endpoints; `Graph.parallel_edges()` returns their groups as tuples in edge
+  insertion order, with groups ordered by first appearance (respecting
+  direction in a `DGraph`).
+
 Python versions
 
 - pgraph now requires Python 3.11 or later (tested on 3.11 to 3.14), matching
