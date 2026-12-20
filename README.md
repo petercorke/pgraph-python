@@ -50,7 +50,7 @@ be plotted, or exported with its layout preserved.
 pip install pgraph-python
 ```
 
-This needs Python 3.9 or later.  The dependencies, NumPy, Matplotlib and Spatial Maths, are installed with it.
+This needs Python 3.11 or later.  The dependencies, NumPy, Matplotlib and Spatial Maths, are installed with it.
 
 ## Examples
 

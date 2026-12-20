@@ -7,6 +7,12 @@ Added
   insertion order, with groups ordered by first appearance (respecting
   direction in a `DGraph`).
 
+Python versions
+
+- pgraph now requires Python 3.11 or later (tested on 3.11 to 3.14), matching
+  Robotics Toolbox and Machine Vision Toolbox. Python 3.9 and 3.10 are no longer
+  supported.
+
 Packaging
 
 - The package now ships a `py.typed` marker (PEP 561), so mypy, Pyright and
