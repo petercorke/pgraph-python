@@ -15,7 +15,9 @@ New
 - `pgraph.osm`, previously `examples/osm.py`: `fetch_roads()` gets the roads a car can
   use in a bounding box from OpenStreetMap, with a JSON file as a cache, and
   `local_projection()` makes a function from latitude and longitude to metres.
-  Standard library and numpy only, no new dependency.
+  Standard library and numpy only, no new dependency.  The cache file records its
+  bounding box: `fetch_roads()` uses it only for the same box, and fetches again for a
+  different one.  In a web browser (Pyodide) it cannot fetch, and says so.
 
 Performance
 

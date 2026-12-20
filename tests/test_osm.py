@@ -84,3 +84,29 @@ def test_fetch_roads_reads_and_writes_the_cache(tmp_path, monkeypatch):
     assert len(calls) == 1
     osm.fetch_roads((51.4, -0.2, 51.8, 0.0), cache, refresh=True)
     assert len(calls) == 2
+
+
+def test_a_cache_for_a_different_box_is_fetched_again(tmp_path, monkeypatch):
+    calls = []
+    monkeypatch.setattr(osm, "_post", lambda q: calls.append(q) or {"elements": []})
+    cache = tmp_path / "roads.json"
+
+    osm.fetch_roads((51.4, -0.2, 51.8, 0.0), cache)
+    osm.fetch_roads((51.4, -0.2, 51.8, 0.0), cache)  # same box, from the cache
+    assert len(calls) == 1
+
+    data = osm.fetch_roads((51.0, -0.2, 51.8, 0.0), cache)  # a new box
+    assert len(calls) == 2
+    assert data["bbox"] == [51.0, -0.2, 51.8, 0.0]
+    assert json.loads(cache.read_text())["bbox"] == [51.0, -0.2, 51.8, 0.0]
+
+
+def test_in_a_browser_only_a_matching_cache_can_be_used(tmp_path, monkeypatch):
+    monkeypatch.setattr(osm, "_post", lambda q: {"elements": []})
+    cache = tmp_path / "roads.json"
+    osm.fetch_roads((51.4, -0.2, 51.8, 0.0), cache)
+
+    monkeypatch.setattr(osm.sys, "platform", "emscripten")
+    assert osm.fetch_roads((51.4, -0.2, 51.8, 0.0), cache)["ways"] == []
+    with pytest.raises(RuntimeError, match="web browser"):
+        osm.fetch_roads((51.0, -0.2, 51.8, 0.0), cache)
