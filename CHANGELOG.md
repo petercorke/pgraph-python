@@ -1,4 +1,10 @@
-Unreleased
+1.1.0
+
+Headlines: spatial queries (`closest()`, `near()`) are about 60 times faster;
+new `Graph.isparallel()` and `Graph.parallel_edges()` find parallel edges; the
+OpenStreetMap helpers are now in the package as `pgraph.osm`; the package is
+typed (`py.typed`); and pgraph now needs Python 3.11 or later.  One behaviour
+change: `plot()` no longer calls `plt.show()` unless you ask it to.
 
 Added
 
