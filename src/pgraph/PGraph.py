@@ -2445,7 +2445,8 @@ class Graph:
         pair is found. Worst-case time and space are O(E).
 
         :return: True if at least two edges share the same endpoints
-        :seealso: :meth:`parallel_edges` :meth:`edges`
+
+        .. seealso:: :meth:`parallel_edges` :meth:`edges`
 
         .. versionadded:: 1.1
         """
@@ -2467,7 +2468,8 @@ class Graph:
         Grouping takes O(E) time and O(E) space.
 
         :return: List of tuples of parallel edges, or an empty list
-        :seealso: :meth:`isparallel` :meth:`edges`
+
+        .. seealso:: :meth:`isparallel` :meth:`edges`
 
         .. versionadded:: 1.1
         """
