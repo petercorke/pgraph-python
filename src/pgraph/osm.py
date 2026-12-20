@@ -1,7 +1,7 @@
-"""Fetch a road network from OpenStreetMap, for the ``london.ipynb`` example.
+"""Fetch a road network from OpenStreetMap, to make a graph of roads.
 
 Everything that is about the OpenStreetMap service rather than about graphs
-lives here, so that the notebook can concentrate on pgraph:
+lives here, so that ``examples/london.ipynb`` can concentrate on pgraph:
 
 * one request to the Overpass API, with the ``User-Agent`` that the service
   insists upon and a few retries when it is busy,
@@ -22,6 +22,7 @@ module is a derived database, so keep this notice with it.
 from __future__ import annotations
 
 import json
+import sys
 import time
 import urllib.error
 import urllib.parse
@@ -34,7 +35,7 @@ import numpy as np
 from numpy.typing import ArrayLike, NDArray
 
 OVERPASS = "https://overpass-api.de/api/interpreter"
-USER_AGENT = "pgraph-python-example/1.0 (https://github.com/petercorke/pgraph-python)"
+USER_AGENT = "pgraph-python (https://github.com/petercorke/pgraph-python)"
 
 # the classes of road that a car can use
 DRIVABLE = (
@@ -143,9 +144,13 @@ def fetch_roads(
     """Roads that a car can use inside a bounding box
 
     :param bbox: ``(south, west, north, east)`` in degrees
-    :param cache: JSON file that holds the result, read if it exists.  It is
-        written with one record (node, way) per line
-    :param refresh: fetch again even if ``cache`` exists
+    :param cache: JSON file that holds the result.  It is read if it exists and
+        was made for the same ``bbox``, otherwise the roads are fetched and it
+        is written, with one record (node, way) per line
+    :param refresh: fetch again even if ``cache`` is for this ``bbox``
+    :raises RuntimeError: if the roads must be fetched but the program is running
+        in a web browser (Pyodide), which cannot reach the OpenStreetMap service
+        from here, so only a ``cache`` for this ``bbox`` can be used
     :return: ``{"bbox": ..., "ways": [...], "nodes": {id: [lat, lon]}}`` where
         each way is ``[name, direction, [node ids]]`` and direction is 1 if the
         way is one-way in the order of its nodes, -1 if against it, 0 if both.
@@ -153,7 +158,16 @@ def fetch_roads(
     """
     cache = Path(cache)
     if cache.exists() and not refresh:
-        return json.loads(cache.read_text())
+        data = json.loads(cache.read_text())
+        saved = data.get("bbox", [])
+        if len(saved) == 4 and np.allclose(saved, bbox, atol=1e-9):
+            return data  # the saved roads are for this box
+
+    if sys.platform == "emscripten":
+        raise RuntimeError(
+            f"cannot fetch roads in a web browser, and {cache} does not hold "
+            f"roads for {bbox}: run this on a local Python or on Colab"
+        )
 
     elements = _post(_query(bbox))["elements"]
     coords = {e["id"]: [round(e["lat"], 6), round(e["lon"], 6)] for e in elements if e["type"] == "node"}

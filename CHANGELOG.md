@@ -1,5 +1,12 @@
 Unreleased
 
+Added
+
+- `Graph.isparallel()` detects two or more distinct edges with the same
+  endpoints; `Graph.parallel_edges()` returns their groups as tuples in edge
+  insertion order, with groups ordered by first appearance (respecting
+  direction in a `DGraph`).
+
 Python versions
 
 - pgraph now requires Python 3.11 or later (tested on 3.11 to 3.14), matching
@@ -21,6 +28,15 @@ Behaviour change
   that relied on `g.plot()` opening a window now need an explicit
   `plt.show()` after drawing, or `block=False` for the previous behaviour.
   `block=True` still waits for the window to close.
+
+New
+
+- `pgraph.osm`, previously `examples/osm.py`: `fetch_roads()` gets the roads a car can
+  use in a bounding box from OpenStreetMap, with a JSON file as a cache, and
+  `local_projection()` makes a function from latitude and longitude to metres.
+  Standard library and numpy only, no new dependency.  The cache file records its
+  bounding box: `fetch_roads()` uses it only for the same box, and fetches again for a
+  different one.  In a web browser (Pyodide) it cannot fetch, and says so.
 
 Performance
 
