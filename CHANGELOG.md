@@ -7,6 +7,12 @@ Added
   insertion order, with groups ordered by first appearance (respecting
   direction in a `DGraph`).
 
+Packaging
+
+- The package now ships a `py.typed` marker (PEP 561), so mypy, Pyright and
+  Pylance use pgraph's type annotations instead of treating it as untyped.
+  The annotations pass `mypy src` on the project's own settings.
+
 Behaviour change
 
 - `Graph.plot()` and `Graph.highlight_path()` now default to `block=None`
